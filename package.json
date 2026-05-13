@@ -1,0 +1,99 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "short-links",
+  "title": "Short Links",
+  "description": "Create and manage static short links from a GitHub-backed JSON file.",
+  "icon": "link.png",
+  "author": "daniel",
+  "license": "MIT",
+  "keywords": [
+    "shortlink",
+    "redirect",
+    "url",
+    "github"
+  ],
+  "commands": [
+    {
+      "name": "add-short-link",
+      "title": "Add Short Link",
+      "description": "Add or update a short link in a GitHub-backed JSON file.",
+      "mode": "view"
+    },
+    {
+      "name": "manage-short-links",
+      "title": "Manage Short Links",
+      "description": "View, open, copy, edit, and delete short links.",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "latest"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "latest",
+    "@types/node": "latest",
+    "eslint": "^9",
+    "typescript": "latest"
+  },
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix"
+  },
+  "preferences": [
+    {
+      "name": "githubToken",
+      "title": "GitHub Token",
+      "description": "Fine-grained token with Contents read/write access to the repo.",
+      "type": "password",
+      "required": true
+    },
+    {
+      "name": "githubOwner",
+      "title": "GitHub Owner",
+      "type": "textfield",
+      "required": true,
+      "description": "Repository owner, e.g. your GitHub username or organization."
+    },
+    {
+      "name": "githubRepo",
+      "title": "GitHub Repo",
+      "type": "textfield",
+      "required": true,
+      "description": "Repository name, e.g. my-website."
+    },
+    {
+      "name": "githubBranch",
+      "title": "GitHub Branch",
+      "type": "textfield",
+      "required": true,
+      "default": "main",
+      "description": "Branch to commit changes to."
+    },
+    {
+      "name": "shortLinksPath",
+      "title": "Short Links JSON Path",
+      "description": "Repo-relative path to your short links JSON file.",
+      "type": "textfield",
+      "required": true,
+      "default": "src/data/short-links.json"
+    },
+    {
+      "name": "publicBaseUrl",
+      "title": "Public Base URL",
+      "description": "Base URL where slugs resolve, e.g. https://example.com.",
+      "type": "textfield",
+      "required": true
+    },
+    {
+      "name": "showCommitToast",
+      "title": "Show Commit Toast",
+      "label": "Show a second toast when GitHub commit succeeds",
+      "type": "checkbox",
+      "required": false,
+      "default": false,
+      "description": "Controls whether to show a separate toast for the GitHub commit."
+    }
+  ]
+}
